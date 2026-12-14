@@ -1,0 +1,12 @@
+{
+  "name": "relay-local-tools",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node build.cjs && node check.cjs"
+  },
+  "dependencies": {
+    "esbuild": "0.25.12",
+    "jsdom": "26.1.0"
+  }
+}

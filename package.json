@@ -1,0 +1,19 @@
+{
+  "name": "ct-relay",
+  "version": "0.1.0",
+  "description": "RELAY 琥珀终端。顶部导航、双栏边框、紧凑会话与 Windows 默认快捷键提示。",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/771217832/codex-tweaks-relay.git"
+  },
+  "homepage": "https://github.com/771217832/codex-tweaks-relay",
+  "keywords": ["codex-tweaks-package", "codex-tweaks-ui"],
+  "dependencies": {},
+  "codexTweaks": {
+    "apiVersion": 3,
+    "entrypoints": { "renderer": "src/index.js" },
+    "priority": 100,
+    "packageDependencies": {}
+  }
+}
