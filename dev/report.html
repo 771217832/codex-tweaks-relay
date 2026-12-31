@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RELAY · 视觉验收</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#140d06;color:#fac064;font:15px/1.5 Consolas,"Microsoft YaHei",monospace}
+main{width:min(96%,1900px);margin:20px auto}header,nav,footer,section{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{border-block:2px solid #bd811f;padding:10px 4px}h1{font-size:20px;letter-spacing:.09em;margin:0 auto 0 0}
+header b{color:#171006;background:#eda62b;padding:3px 12px}nav{margin:14px 0}button{padding:7px 14px;color:inherit;background:none;border:1px solid #865a1e;font:inherit;cursor:pointer}
+button:hover,button[aria-pressed=true]{color:#211104;background:#efa424}button:disabled{opacity:.35;cursor:default}
+#views{margin-left:auto}figure{margin:0;border:2px solid #9e691c;padding:4px;background:#211408}img{display:block;width:100%}
+footer{margin:14px 0;color:#dda959}a{color:inherit}#detail{margin-right:auto}pre{white-space:pre-wrap;color:#ffab86}
+@media(max-width:860px){#views{margin-left:0}button{padding:5px 8px}}
+</style>
+<main>
+<header><b>RELAY　/　QA</b><h1>视觉验收</h1><span id="status"></span></header>
+<nav><section id="cases" aria-label="场景"></section><section id="views" aria-label="比较内容"></section></nav>
+<figure><a id="expand"><img id="shot" alt="主题渲染结果"></a></figure>
+<footer><span id="detail"></span><a href="../client/index.html">实机截图 ↗</a><a href="metrics.json">测量数据 ↗</a></footer>
+<p>使用虚构会话进行离线检查。差异图只标记变化，不代表错误率。点击图片查看原尺寸。</p><pre id="errors"></pre>
+</main>
+<script>
+const data=/*REPORT*/null;
+let scene=0,view=2;
+const el=id=>document.getElementById(id);
+function group(id,labels,select,disabled){
+ const parent=el(id);parent.replaceChildren();
+ labels.forEach((label,i)=>{
+  const b=document.createElement('button');b.textContent=label;b.disabled=disabled(i);
+  b.setAttribute('aria-pressed',i===(id==='cases'?scene:view));
+  b.onclick=()=>{select(i);draw();el(id).children[i].focus({preventScroll:true})};parent.append(b)
+ })
+}
+function draw(){
+ const s=data.results[scene],m=view===1?s.before:s.after;
+ const file=view===0?'../../docs/relay.png':s.name+['','-before','','-diff'][view]+'.png';
+ group('cases',['01 浅色','02 深色','03 分屏'],i=>{scene=i;if(view===0)view=2},()=>false);
+ group('views',['设计稿','修改前','修改后','差异'],i=>view=i,i=>i===0?scene===2:!s.before&&i!==2);
+ el('status').textContent=(data.host?'Tweaks 编译样式':'本地构建')+'　/　'+(data.errors.length?'未通过':'检查通过');
+ el('expand').href=file;el('shot').src=file;
+ el('detail').textContent=view===0?'设计参考　1920 × 1080':view===3?'变化像素　'+s.changed.toLocaleString():('正文 '+m.user.font.toFixed(1)+' px　·　标签列 '+m.user.indent+' px　·　侧栏对比度 '+m.titleContrast+'∶1　·　发送按钮 '+(m.sendReachable?'可达':'遮挡'));
+ el('errors').textContent=data.errors.join('\n')
+}
+draw()
+</script></html>

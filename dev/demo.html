@@ -2,19 +2,19 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RELAY · 顶栏导航版 · 本地演示</title>
 <style>
-*{box-sizing:border-box}html,body{height:100%;background:#161616;color:#ddd;margin:0;font:16px/1.45 "Microsoft YaHei","Noto Sans SC",sans-serif}
-button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:4px 8px}button:focus-visible{outline:2px solid #ffbb37}button:hover{color:#ffce75}
+*{box-sizing:border-box}html,body{height:100%;background:var(--rl-p-base,#161616);color:var(--rl-p-text,#ddd);margin:0;font:16px/1.45 "Microsoft YaHei","Noto Sans SC",sans-serif}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:4px 8px}button:focus-visible{outline:2px solid var(--rl-p-select,#ffbb37)}button:hover{color:var(--rl-p-hot,#ffce75)}
 svg{width:1.1em;height:1.1em;vertical-align:-.18em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
 [hidden]{display:none!important}
-body:has(.ctr-relay){background:#1c1006;color:#e5a445}
+body:has(.ctr-relay){background:var(--rl-p-base,#1c1006);color:var(--rl-p-med,#e5a445)}
 body{display:grid;grid-template-rows:42px minmax(0,1fr);overflow:hidden}
 #window{display:flex;padding:0 clamp(8px,1.2vw,23px);align-items:center;gap:12px;font:600 15px Consolas,monospace;position:relative}
 #window span{opacity:.75}#window time{font-weight:400;margin-left:auto;color:inherit}#window strong{letter-spacing:.18em;position:absolute;left:50%;transform:translateX(-50%);opacity:.72;font-size:14px;white-space:nowrap}
 #window button{display:inline-flex;gap:6px;align-items:center;font:14px "Microsoft YaHei",sans-serif;padding:2px 8px}
-#window .mode{border-left:1px solid #82551c;font-size:13px}
+#window .mode{border-left:1px solid var(--rl-p-line,#82551c);font-size:13px}
 #app{display:flex;min-width:0;min-height:0}
-aside{flex:0 0 clamp(260px,23.1vw,443px);min-height:0;overflow:hidden;background:#202020}
-#nav{height:100%;overflow:auto;padding:0 4px;scrollbar-width:thin;scrollbar-color:#83591c transparent}
+aside{flex:0 0 clamp(260px,23.1vw,443px);min-height:0;overflow:hidden;background:var(--rl-p-base,#202020)}
+#nav{height:100%;overflow:auto;padding:0 4px;scrollbar-width:thin;scrollbar-color:var(--rl-p-line,#83591c) transparent}
 #nav button{width:100%;white-space:nowrap;text-align:left;min-height:33px;align-items:center}
 #nav button:not([data-ct-relay-mirror]){display:flex}
 #nav:has(#commands[data-ct-relay-mirror]) #search{display:none}
@@ -29,63 +29,67 @@ aside{flex:0 0 clamp(260px,23.1vw,443px);min-height:0;overflow:hidden;background
 [data-project-id]{margin-bottom:8px}
 #nav .group{height:clamp(32px,1.88vw,36px);gap:10px;letter-spacing:.5px;padding-left:12px;font-size:clamp(17px,1.04vw,20px)}
 .group svg:last-child{margin-left:auto;margin-right:7px}
-.sub .thread{position:relative;padding-left:51px!important}
-.sub .thread:before,.sub .thread:after{position:absolute;content:"";left:22px;top:0;height:100%;width:1px;background:#855619}
-.sub .thread:last-child:before{height:50%}.sub .thread:after{height:1px;top:50%;width:17px}
 main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
 .head{display:flex;gap:10px;align-items:center;font:600 clamp(14px,.96vw,18.5px) Consolas,"Microsoft YaHei",monospace;min-height:44px;white-space:nowrap;overflow:hidden}
-.head .project{color:var(--rl-mark,#999);font-weight:400;margin-left:10px}.head .topic{overflow:hidden;text-overflow:ellipsis;color:var(--rl-bright,#eee)}
-.head .open{font:15px "Microsoft YaHei",sans-serif;border:1px solid #855619;padding:3px 12px;margin-left:auto}
+.head .project{color:var(--rl-mark,var(--rl-p-muted,#999));font-weight:400;margin-left:10px}.head .topic{overflow:hidden;text-overflow:ellipsis;color:var(--rl-bright,var(--rl-p-hot,#eee))}
+.head .open{font:15px "Microsoft YaHei",sans-serif;border:1px solid var(--rl-p-line,#855619);padding:3px 12px;margin-left:auto}
 .head button{flex:none}.head .topic + button{margin-right:auto}
-#feed{min-height:0;overflow:auto;flex:1;padding:10px clamp(13px,1vw,20px);scrollbar-color:#805718 transparent;scrollbar-width:thin;overflow-wrap:anywhere}
+#feed{min-height:0;overflow:auto;flex:1;padding:10px clamp(13px,1vw,20px);scrollbar-color:var(--rl-p-line,#805718) transparent;scrollbar-width:thin;overflow-wrap:anywhere}
 #feed article{margin:0 0 clamp(5px,.47vw,9px);line-height:1.6;letter-spacing:.02em}
 #feed article:first-child{padding-top:0;border:0}
 #feed article:first-child:before,#feed article:first-child:after{top:.23em}
 #feed [data-message-author-role=user]{font-weight:550}
 #feed p{margin:0 0 2px}
-#feed details{margin:5px 0;padding:0;color:var(--rl-dim,#aaa);font-size:clamp(14px,.87vw,17px);line-height:1.6}
-#feed details[open]{padding:4px 12px;background:var(--rl-well,#281a0d)}
+#feed details{margin:5px 0;padding:0;color:var(--rl-dim,var(--rl-p-muted,#aaa));font-size:clamp(14px,.87vw,17px);line-height:1.6}
+#feed details[open]{padding:4px 12px;background:var(--rl-well,var(--rl-p-well,#281a0d))}
 #feed summary{cursor:pointer;list-style:none}
-#feed summary:before{content:"›";display:inline-block;margin-right:13px;color:var(--rl-mark,#aaa);font:20px/1 Consolas,monospace}#feed details[open] summary:before{transform:rotate(90deg)}
-#feed pre{font-size:.91em}#feed code{font:600 .85em Consolas,monospace;padding:3px 10px;background:#3c270c;color:#ffc45a}
+#feed summary:before{content:"›";display:inline-block;margin-right:13px;color:var(--rl-mark,var(--rl-p-muted,#aaa));font:20px/1 Consolas,monospace}#feed details[open] summary:before{transform:rotate(90deg)}
+#feed pre{font-size:.91em}#feed code{font:600 .85em Consolas,monospace;padding:3px 10px;background:var(--rl-p-raised,#3c270c);color:var(--rl-p-hot,#ffc45a)}
 #feed code svg{margin-right:8px}
 #feed ul{margin:2px 0 0;padding-left:22px;list-style:square}
-#feed li{font-size:.96em}#feed li b{display:inline-block;min-width:120px;color:var(--rl-bright,#eee)}
+#feed li{font-size:.96em}#feed li b{display:inline-block;min-width:120px;color:var(--rl-bright,var(--rl-p-hot,#eee))}
 #feed .working{margin-top:7px}
 #feed .working:before,#feed .working:after{top:2.13em}
 #feed .working details{margin:0 0 6px}
-#composer{margin:4px 12px 12px;padding:9px 14px 6px;flex:none;background:#252525}
-#composer label,.controls{display:flex;align-items:center;gap:8px}
-#composer label{padding:4px 5px 10px;border-bottom:1px solid #654012}
-#composer label b{font:600 21px Consolas,monospace;color:#ffb508}
+#composer{margin:4px 14px 9px;flex:none;background:var(--rl-p-well,#252525)}
+#composer label{display:block;padding-inline:4%}
+#composer [data-composer-input-layout]{display:flex;min-width:0}
 textarea{resize:none;flex:1;min-width:0;background:none;border:none;font-size:18px;line-height:1.5;padding:0 6px;field-sizing:content;min-height:30px;max-height:126px}
-textarea::placeholder{color:var(--rl-dim,#888)}#composer textarea:focus{outline:none}
-.controls{padding-top:7px;white-space:nowrap;font-size:16px}
-.controls button{padding:4px 7px}
-.controls .model{margin-left:auto}.model span{color:var(--rl-dim,#aaa);font-size:14px}
-#send{background:var(--rl-scan,none),#e8a020;color:#211104;width:94px;display:flex;align-items:center;justify-content:space-around;font-weight:600}
-dialog{background:#241507;color:#f3ac42;width:min(500px,92vw);padding:0;border:2px solid #c4861b;max-height:75vh}
-dialog::backdrop{background:#080501b5}dialog header{display:flex;justify-content:space-between;background:#d79312;color:#211104;align-items:center;padding:4px 12px}
-dialog header button:hover{color:#fff}#options{padding:12px}#options button,#options input{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;padding:8px 10px}
-#options input{background:#1c1006;border:1px solid #87571a}#options button:hover{background:#54360d}#options small{opacity:.8}
+textarea::placeholder{color:var(--rl-dim,var(--rl-p-muted,#888))}#composer textarea:focus{outline:none}
+.controls{display:flex;align-items:center;justify-content:space-between;container-type:inline-size;flex-wrap:wrap;white-space:nowrap;font-size:16px;padding:8px 3%}
+.controls>div,.controls button{display:flex;align-items:center;gap:clamp(3px,1cqw,16px)}
+.controls button{padding:4px 6px;gap:6px;min-height:32px}
+.controls [data-composer-trailing-controls]{margin-left:auto}
+#send{background:var(--rl-p-lit,#e8a020);color:var(--rl-p-ink,#211104);width:36px;justify-content:center}
+@container(max-width:620px){.controls button{font-size:14px;padding-inline:3px}}
+dialog{background:var(--rl-p-base,#241507);color:var(--rl-p-text,#f3ac42);width:min(500px,92vw);padding:0;border:2px solid var(--rl-p-rim,#c4861b);max-height:75vh}
+dialog::backdrop{background:#080501b5}dialog header{display:flex;justify-content:space-between;background:var(--rl-p-bar,#d79312);color:var(--rl-p-ink,#211104);align-items:center;padding:4px 12px}
+dialog header button:hover{color:var(--rl-p-hot,#fff)}#options{padding:12px}#options button,#options input{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;padding:8px 10px}
+#options input{background:var(--rl-p-base,#1c1006);border:1px solid var(--rl-p-line,#87571a)}#options button:hover{background:var(--rl-p-hover,#54360d)}#options small{opacity:.8}
 #options p{margin:8px 10px}
 @media(max-width:1250px){#window strong{display:none}.head .open{display:none}#composer{margin:2px 7px 7px}.controls{font-size:14px;gap:1px}}
-@media(max-width:920px){#window span,#window time,.head .project,.controls .model span,.head button:nth-last-child(2){display:none}#window .mode{margin-left:auto}#window{gap:3px}#nav{padding-inline:5px}#composer{padding:5px}.controls{font-size:13px}}
-@media(max-width:700px){#app aside{width:min(89vw,350px);position:fixed;top:42px;bottom:0;z-index:10;box-shadow:4px 0 12px #0009}#feed article{font-size:16px}.controls button{padding:3px}#send{width:50px}#window b{font-size:12px}.head .topic{font-size:14px}#mic{display:none}}
+@media(max-width:920px){#window span,#window time,.head .project,.controls .model span,.head button:nth-last-child(2){display:none}#window .mode{margin-left:auto}#window{gap:3px}#nav{padding-inline:5px}.controls{font-size:13px}}
+@media(max-width:700px){#app aside{width:min(89vw,350px);position:fixed;top:42px;bottom:0;z-index:10;box-shadow:4px 0 12px #0009}#feed article{font-size:16px}.controls button{padding:3px}#window b{font-size:12px}.head .topic{font-size:14px}}
+#window [role=menubar]{display:flex;white-space:nowrap}
+#window[data-ct-relay-menu] time{display:none}
+#window .mode{margin-left:auto}
+body:has(.ctr-relay:not([hidden])){grid-template-rows:65px minmax(0,1fr)}
+@media(max-width:1450px){#window [role=menuitem]{font-size:12px;padding:0 5px}#window time{display:none}}
+@media(max-width:760px){#window [role=menubar]{display:none}}
 </style><!--STYLE--></head>
 <body>
-<div id="window" data-app-shell-titlebar>
+<div id="window" class="demo-menu" data-app-shell-titlebar data-relay-demo-menu>
 <button id="sidebar" aria-label="切换侧栏" title="切换侧栏"></button>
 <button id="back" aria-label="上一会话"></button><button id="next" aria-label="下一会话"></button>
-<b>TERMINAL　01</b><span>本地演示</span><strong>CODEX　/　AGENT WORKSTATION</strong>
+<div role="menubar"><button role="menuitem">文件</button><button role="menuitem">编辑</button><button role="menuitem">视图</button><button role="menuitem">帮助</button></div>
 <time></time><button class="mode" id="mode">停用主题</button>
 </div>
 <div id="app" data-app-shell-frame>
-<aside class="app-shell-left-panel"><nav id="nav" data-slate-sidebar-content role="navigation" aria-label="主导航">
+<aside class="app-shell-left-panel"><nav id="nav" data-relay-demo-scroll data-slate-sidebar-content role="navigation" aria-label="主导航">
 <button id="new">新建会话</button><button id="search">搜索</button><button id="schedule">定时任务</button><button id="plugins">插件</button><button id="sites">站点</button>
 <button id="commands">命令菜单</button>
-<button id="pinsHead" aria-expanded="true" aria-label="置顶">置顶</button>
-<div id="pins"></div>
+<div data-sidebar-section><button id="pinsHead" aria-expanded="true" aria-label="置顶">置顶</button>
+<div id="pins"></div></div>
 <button id="projectsHead" aria-label="项目" aria-expanded="true">项目</button>
 <div id="projects"></div>
 </nav></aside>
@@ -94,11 +98,11 @@ dialog header button:hover{color:#fff}#options{padding:12px}#options button,#opt
 <button id="open" class="open">在外部打开　⌄</button><button id="terminal" aria-label="终端"></button><button id="layout" aria-label="侧边面板"></button></div>
 <section id="feed" data-thread-find-target="conversation" aria-label="会话记录"></section>
 <form id="composer" data-codex-composer-root data-composer-body>
-<label><b>&gt;</b><textarea rows="1" placeholder="输入下一条指令" aria-label="输入下一条指令"></textarea></label>
-<div class="controls"><button id="attach" type="button" aria-label="添加">＋</button><button id="access" type="button">完全访问　⌄</button>
-<button id="model" class="model" type="button"><span>模型　</span>GPT-5.6　高　⌄</button>
+<label data-composer-input-variant="default"><span data-composer-input-layout="multiline"><textarea rows="1" placeholder="输入下一条指令" aria-label="输入下一条指令"></textarea></span></label>
+<div class="controls" data-composer-footer-responsive><div data-composer-leading-controls><button id="attach" type="button" aria-label="添加">＋</button><button id="access" type="button" data-composer-navigation-target="permissions"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2Q16 3 21 6V11Q21 19 12 22Q3 19 3 11V6Q8 3 12 2Z M12 8V12M12 15v.2"/></svg>完全访问</button></div>
+<div data-composer-trailing-controls><button id="model" class="model" type="button" data-composer-model-picker>GPT-5.6 <em data-reasoning-effort style="font-style:normal">高</em>⌄</button>
 <button id="mic" type="button" aria-label="语音输入"></button>
-<button id="send" aria-label="发送" type="submit">发送 ↑</button></div></form>
+<button id="send" aria-label="发送" type="submit"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button></div></div></form>
 </main></div>
 <dialog><header><b></b><button id="close" aria-label="关闭">✕</button></header><div id="options"></div></dialog>
 <div id="package-root"></div>

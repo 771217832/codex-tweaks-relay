@@ -1,0 +1,26 @@
+name: 故障报告 / Bug report
+description: 使用虚构数据描述故障 / Reproduce with synthetic data
+body:
+  - type: markdown
+    attributes:
+      value: "请勿粘贴真实会话、路径、邮箱、令牌或完整日志。安全问题请参阅 SECURITY.md。"
+  - type: textarea
+    id: environment
+    attributes:
+      label: 运行环境 / Environment
+      description: Windows, Codex, Tweaks, RELAY versions, window size, display scale, other enabled packages
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      description: 注明离线演示或实机，说明停用 RELAY 后是否仍出现
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: 预期与实际表现 / Expected and actual results
+    validations:
+      required: true

@@ -6,7 +6,7 @@ const manifest=JSON.parse(read('package.json'));
 if(manifest.codexTweaks.apiVersion!==3||manifest.codexTweaks.entrypoints.node)throw Error('Unexpected manifest');
 function bundle(entry){
  const {outputFiles:out}=esbuild.buildSync({absWorkingDir:root,entryPoints:[entry],bundle:true,write:false,
-   format:'iife',platform:'browser',target:'chrome120',outdir:'out',charset:'utf8',legalComments:'none'});
+   format:'iife',platform:'browser',target:'chrome120',supported:{nesting:false},outdir:'out',charset:'utf8',legalComments:'none'});
  return Object.fromEntries(out.map(file=>[path.extname(file.path).slice(1),file.text]));
 }
 const pack=bundle(manifest.codexTweaks.entrypoints.renderer);

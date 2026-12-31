@@ -1,0 +1,25 @@
+name: RELAY checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - run: npm install --global pnpm@11.25.0
+      - run: pnpm --dir dev install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir dev test
+      - run: git diff --exit-code -- RELAY.html
+      - run: pwsh -File dev/package.ps1 -Development
+      - run: node dev/prepare-demo.cjs

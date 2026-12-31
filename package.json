@@ -1,6 +1,7 @@
 {
   "name": "ct-relay",
-  "version": "0.1.0",
+  "license": "MIT",
+  "version": "0.1.1",
   "description": "RELAY 琥珀终端。顶部导航、双栏边框、紧凑会话与 Windows 默认快捷键提示。",
   "type": "module",
   "repository": {

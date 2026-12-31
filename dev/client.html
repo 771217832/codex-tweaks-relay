@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RELAY · 实机截图</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#140d06;color:#f1b24f;font:15px/1.55 Consolas,"Microsoft YaHei",monospace}main{margin:20px auto;width:min(96%,2000px)}
+header,nav,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{padding:12px 0;border-block:2px solid #bd811f}header b{letter-spacing:.1em;color:#211104;background:#e49f22;padding:4px 14px}h1{font-size:19px;margin:0 auto 0 0}
+nav{margin:15px 0}button,a{font:inherit;color:inherit}button{background:transparent;padding:6px 16px;border:1px solid #98601b;cursor:pointer}
+button[aria-pressed=true],button:hover{background:#e49f22;color:#211104}button[hidden]{display:none}nav a{margin-left:auto}
+figure{border:2px solid #ae741c;background:#211408;padding:5px;margin:0}img{display:block;width:100%;max-height:72vh;object-fit:contain}
+footer{margin:12px 0;color:#eeaf49}p{color:#c39659}#stamp{font-size:14px}
+</style>
+<main><header><b>RELAY　/　LIVE</b><h1>客户端截图</h1><span id="stamp"></span></header>
+<nav><button id="current">本次截图</button><button id="previous">上次截图</button><button id="design">设计稿</button><a href="../visual/index.html">离线验收 ↗</a></nav>
+<figure><a id="open"><img id="shot" alt="RELAY 窗口"></a></figure>
+<footer id="numbers"></footer>
+<p id="note"></p></main>
+<script>
+const data=/*CAPTURE*/null;
+const el=id=>document.getElementById(id);
+el('previous').hidden=!data.previous;
+function draw(key){
+ const s=key==='current'?data.info:data.previous,ref=key==='design';
+ for(const k of ['current','previous','design'])el(k).setAttribute('aria-pressed',String(k===key));
+ const url=ref?'../../docs/relay.png':key+'.png?t='+encodeURIComponent(s.at);
+ el('shot').src=url;el('open').href=url;
+ el('stamp').textContent=ref?'REFERENCE　/　1920 × 1080':new Date(s.at).toLocaleString('zh-CN',{hour12:false});
+ el('numbers').textContent=ref?'宽屏视觉基准':[s.width+' × '+s.height,'顶栏 '+s.top.size+' px','外框 '+s.rails[0].size+' px',s.rails.length===4?'栏间距 '+(s.rails[2].start-s.rails[1].end-1)+' px':'纵向边框 '+s.rails.length+' 条',s.bottom?'键位条 '+s.bottom.size+' px':'未识别键位条'].join('　 /　 ');
+ el('note').textContent=ref?'设计稿采用 CSS 像素，比较时请考虑系统缩放。':'Windows 窗口捕获 · 保留顶栏、键位条及边框。正文和侧栏按亮度分块遮盖。尺寸为屏幕像素。点击图像查看原尺寸。';
+}
+for(const key of ['current','previous','design'])el(key).onclick=()=>draw(key);
+draw('current');
+</script></html>

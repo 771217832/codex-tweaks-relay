@@ -1,0 +1,119 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RELAY / 通用工作台概念稿</title>
+<style>
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#805414 transparent}
+:root{--bg:#1c1006;--line:#654112;--rim:#c4861b;--ink:#f3ac42;--high:#ffca68;--dim:#c18f45;--paper:#ffb508;--scan:repeating-linear-gradient(0deg,#27120327 0 1px,transparent 1px 3px);--mono:Consolas,'Courier New','Microsoft YaHei UI',monospace;color-scheme:dark}
+body{margin:auto;background:var(--bg);color:var(--ink);font:clamp(14px,.94vw,18px)/1.48 var(--mono);padding:0 1.2vw;height:100dvh;display:grid;grid-template-rows:2.35em 3.65em minmax(0,1fr) auto;min-height:540px}
+button,input,textarea{font:inherit;color:inherit;background:none;border:none;border-radius:0;min-width:0}button{cursor:pointer;text-align:left;padding:.38em .7em;display:flex;align-items:center;gap:.7em}
+button:hover{background:#442a0c;color:var(--high)}:focus-visible{outline:2px solid var(--high);outline-offset:-2px}button.on,.hot{color:#201003;background:var(--scan),var(--paper);font-weight:700}
+header,nav,.bar,.line,.foot,.keys,.tools{display:flex;align-items:center}header,.foot{font-size:.84em;letter-spacing:.1em;gap:1em}header span,.foot span,small,time{color:var(--dim)}header strong{flex:1;text-align:center;letter-spacing:.24em;font-weight:400}header button{padding:0 .5em}
+nav{background:var(--scan),#dc9517;color:#1c1006;padding:5px;gap:4px}
+nav button{height:100%;flex:1;gap:.62vw;border-right:1px solid #724505;font-size:.94em;font-weight:bold;padding:0 1vw}
+nav strong,h2,.bar b{font:700 1.17em Bahnschrift,'Arial Narrow',sans-serif;letter-spacing:.06em}
+nav button span{margin-left:auto;font-size:.88em}nav button.on,nav button:hover{background:#211104;color:var(--paper)}nav button:last-child{border:2px solid;flex:1.03}nav .brand{width:21.9%;display:flex;align-items:center;justify-content:center;gap:1vw;border-right:2px solid;height:86%;font:bold 1.92em var(--mono);letter-spacing:.04em}svg{width:1.65em;height:1.2em;fill:currentColor}
+main{display:grid;grid-template-columns:22.2% 1fr;min-height:0;gap:8px;margin:10px 0 7px}aside,section{border:3px solid var(--rim);min-width:0;min-height:0}aside{overflow:auto}section{display:flex;flex-direction:column}
+.bar{height:2.75em;flex:none;gap:.7em;padding:0 .55em;border-bottom:3px solid #a96e14;white-space:nowrap}
+.bar i,.tag{font:700 .9em var(--mono);padding:.21em .56em;background:#d2921d;color:var(--bg)}
+.bar small{margin-left:auto}.bar b{font-size:1.12em}aside .bar:not(:first-child){margin-top:.45em;border-top:3px solid #a96e14}
+aside button{width:calc(100% - .7em);margin:.15em .35em;gap:.9em;line-height:1.36}aside time{margin-left:auto;font-size:.86em}button.on time,button.on small{color:inherit}
+aside .folder{color:var(--high);background:#38230b;border-top:1px solid #915e19;font-weight:bold}
+.branch{margin-left:1.5em;border-left:1px solid #865819;font-size:.94em}.branch button{padding:.3em 0;margin:.15em 0}.branch button:before{content:"─";color:#93611a}
+.mods{display:grid;grid-template-columns:1fr 1fr;padding:.3em 0}.mods button{gap:.45em;white-space:nowrap}.crumb{border-left:1px solid var(--line);padding-left:1.2em;color:var(--high);margin-left:.6em}.bar button{margin-left:auto;font-size:.9em;border:1px solid #97651a;padding:.15em .7em}
+#space{overflow:auto;min-height:0;flex:1;display:flex;flex-direction:column;padding:.78em 1em;gap:.7em}
+.tools{gap:.5em;flex-wrap:wrap}.tools button,.outline{border:1px solid #92601a;padding:.32em .9em}.tools input,dialog input{margin-left:auto;border:1px solid #80531b;background:#251606;padding:.36em .8em;width:35%}input::placeholder,textarea::placeholder{color:var(--dim)}
+.table{overflow:auto;flex:1;min-height:13em}.row{display:grid;width:100%;grid-template-columns:3.4em 2fr 1fr 1fr 6em;gap:.85em;align-items:center;border-bottom:1px solid var(--line);padding:.63em .7em;white-space:nowrap}
+.row span{overflow:hidden;text-overflow:ellipsis}.row span:last-child{text-align:right}.row strong{font-weight:600}.row:first-child{background:#422909;color:var(--high);position:sticky;top:0;z-index:1;font-size:.92em;border-block:1px solid #985f12;letter-spacing:.04em}
+.row:not(.on) span:first-child{color:var(--dim)}.row:not(.on) span:last-child{color:var(--high)}.row:not(.on) .warn{color:#ff8963!important}
+.detail,.compose{border:2px solid #945e13;background:#261605;position:relative;flex:none}
+.detail:before,.compose:before{content:"";position:absolute;inset:-2px;pointer-events:none;background:linear-gradient(var(--paper),var(--paper)) top left,linear-gradient(var(--paper),var(--paper)) bottom right;background-size:1em 3px;background-repeat:no-repeat}
+.detail .line{border-bottom:1px solid var(--line);padding:.54em .8em;gap:1em}.line strong{color:var(--high)}.line button{margin-left:auto}.detail p{margin:.7em 1em;line-height:1.65}.detail .meta{border-top:1px dashed var(--line);padding:.6em 1em;color:var(--dim);font-size:.94em}
+footer{border-top:4px double #795016;padding-top:.8em}.keys{gap:.52em}.keys button{flex:auto;border:1px solid #996419;gap:0;padding:0;text-align:center;background:#2b1907;font-size:.9em;white-space:nowrap}.keys button:hover{background:#52340e}.keys b{background:#cc8a13;color:#1d1004;padding:.4em .63em}.keys span{flex:1;padding:0 .7em}.foot{justify-content:space-between;height:2.65em}
+.log{flex:1;overflow:auto;min-height:10em}.msg{display:grid;grid-template-columns:4.55em 1.6em 1fr;gap:.6em;align-items:start;padding:.42em 0;font-size:1.06em;line-height:1.62}.msg b{border:1px solid #97651a;text-align:center;font-size:.84em;line-height:1.45;margin-top:.2em}.msg.user{border-top:1px dashed var(--line);color:var(--high);font-weight:bold;padding-top:.68em}.msg:first-child{border:0}.msg.user b{background:var(--scan),#e29d1a;color:#211104}.msg p{margin:0}.msg small{display:block;margin-bottom:.25em}
+.compose{padding:.6em .95em}.compose textarea{width:100%;resize:vertical;height:3.2em;padding:.26em;display:block}.compose .line{border-top:1px solid var(--line);padding-top:.52em}.compose button{padding:.2em 1em}.compose span{margin-left:auto;margin-right:1em}
+h2{font-size:1.45em;color:var(--high);margin:.5em 0}.setting{border-top:1px solid var(--line);padding:.95em .6em;display:flex;align-items:center;gap:1em}.setting small{display:block;margin-top:.28em}.setting button{margin-left:auto;white-space:nowrap;justify-content:center;min-width:8em}
+pre{font:1em/1.85 var(--mono);margin:0;overflow:auto}pre span{display:block;padding:0 1em}.plus{color:#bcd693;background:#233013}.minus{color:#ffa278;background:#37170b}
+dialog{width:min(620px,90vw);padding:0;background:var(--bg);color:var(--ink);border:3px solid var(--rim)}dialog::backdrop{background:#0d0804cb}dialog input{width:100%;padding:.8em}dialog button{width:100%}dialog .bar button{width:auto}#choices{max-height:54vh;overflow:auto;padding:.4em}dialog small{margin-left:auto}
+#guide{line-height:1.85}#guide p{margin:.2em 0 1em}#guide b{color:var(--high)}
+@media(max-width:1380px){nav button:not(:last-child) span,.keys button:nth-last-child(2){display:none}nav button{justify-content:center}.mods{font-size:.92em}}
+@media(max-width:1100px){.keys button:nth-child(n+6),header strong,.brand svg,nav strong,.row span:nth-child(4){display:none}nav button:not(:last-child) span{display:block;margin:0}nav .brand{font-size:1.45em}.row{grid-template-columns:3em 2fr 1fr 5em}main{grid-template-columns:240px 1fr}.crumb{display:none}header span{margin-right:auto}}
+@media(max-width:790px){main{display:block}aside{display:none}section{height:100%}nav .brand,nav button:last-child,.foot span,header time,.keys button:nth-child(n+4),.row span:nth-child(3){display:none}.row{grid-template-columns:2em 1fr 5em}.tools input{width:100%}body{font-size:13px}nav button{font-size:.88em}.bar b{font-size:1em}.detail .line{flex-wrap:wrap}.compose span{display:none}.msg{grid-template-columns:4em 1em 1fr}.setting{padding:.6em 0}.keys span{padding:0 .3em}}
+nav button{white-space:nowrap;padding:0 .57vw;gap:.47vw}nav strong{font-size:1.08em;letter-spacing:.035em}nav button span{font-size:.85em}
+@media(max-width:1480px) and (min-width:1101px){nav button:not(:last-child) span{display:none}nav button{justify-content:center}}
+@media(max-width:550px){nav button{font-size:0}nav button:not(:last-child) span{font-size:12px}header span{display:none}header button:last-child{margin-left:auto}}
+</style><body>
+<header><button onclick="menu()">☰　页面索引</button><span>RELAY　/　概念预览</span><strong>CODEX　 /　 AGENT WORKSTATION</strong><time>2026/12/15　 GMT+8</time><button onclick="go('guide')">设计规范 ↗</button></header>
+<nav></nav><main><aside></aside><section><div class="bar" id="title"></div><div id="space"></div></section></main>
+<footer><div class="keys"></div><div class="foot"><b>RELAY　/　01　　AMBER</b><span>本地概念稿　│　示例数据　│　操作仅在本页生效</span><span>END OF TRANSMISSION　/////</span></div></footer>
+<dialog><div class="bar"><b>COMMAND　/　页面索引</b><button onclick="this.closest('dialog').close()">ESC　×</button></div><input id="query" placeholder="输入页面名称或编号" aria-label="查找页面"><div id="choices"></div></dialog>
+<script>
+const $=s=>document.querySelector(s), space=$('#space'), pad=i=>String(i).padStart(2,'0'), esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const pages={new:['NEW TASK','新建会话'],projects:['PROJECTS','项目'],schedule:['SCHEDULED','定时任务'],plugins:['PLUGINS','插件'],sites:['SITES','站点'],chat:['SESSION LOG','会话记录'],search:['SEARCH','全局搜索'],review:['REVIEW','代码审查'],files:['FILES','资料空间'],skills:['SKILLS','技能'],settings:['SETTINGS','设置'],guide:['SYSTEM','设计规范']}
+const keys=Object.keys(pages), projects=['CodexUi','CastleAttack','AgentUI']
+const data={
+schedule:['任务名称','项目','执行周期','状态',[
+['每日构建检查',0,'每天 09:00','运行中','检查最新构建记录，列出失败用例、受影响的模块及建议的修复顺序。'],
+['界面回归对比',2,'每天 10:30','已启用','对照宽屏和分屏样本，检查栏目边框、文本对齐和指令栏高度。'],
+['整理代码审查意见',0,'工作日 11:00','已启用','合并相同问题，按文件归类尚未解决的评论。'],
+['关卡资源巡检',1,'每天 14:00','需处理','扫描未引用资源，输出候选清单，保留所有源文件。'],
+['更新交互文档',2,'每周一 09:00','已启用','根据上周合并的变更更新快捷键说明和界面截图。'],
+['汇总版本变更',0,'每周五 17:00','已启用','提取本周版本变更，整理成简短的中文发布说明。'],
+['整理场景截图',1,'每周五 18:00','已暂停','按场景名与分辨率对预览图进行归档。'],
+['依赖版本检查',2,'每月 01 日','已暂停','列出依赖变更及可能影响兼容性的主要版本更新。']]],
+projects:['工作区','项目','最近更新','会话',projects.map((p,i)=>[p,i,['8 分钟前','3 小时前','昨天'][i],['12 条','08 条','06 条'][i],['桌面界面、布局适配与主题验证。','关卡编辑器、地图和场景资源。','智能体工作台与终端风格探索。'][i]])],
+plugins:['扩展名称','分类','来源','状态',[
+['GitHub','开发','连接器','已连接','查看仓库中的议题、拉取请求及改动记录。'],['Figma','设计','连接器','可连接','读取设计文件中的组件、字体与间距。'],['Blender','三维','本地工具','已连接','在场景中选择对象，检查材质和相机。'],['Linear','协作','连接器','可连接','关联项目计划和当前任务。'],['Documents','文档','内置工具','已启用','编写文档并预览页面布局。'],['Spreadsheets','数据','内置工具','已启用','整理表格和公式，生成可供检查的结果。']]],
+sites:['站点名称','项目','最近部署','状态',[['RELAY 预览站',2,'12 分钟前','预览中','桌面端工作台的交互样例，仅供本地预览。'],['关卡编辑器手册',1,'昨天','草稿','按章节浏览快捷键、场景与属性说明。'],['组件规范',0,'周一','预览中','收录配色、字号、控件及状态。']]],
+files:['文件名称','项目','格式','更新时间',['DESIGN.md','relay.svg','theme.css','README.md','Scene.unity','notes.md'].map((v,i)=>[v,[0,2,0,2,1,1][i],v.split('.')[1].toUpperCase(),(i+1)+'h',['工作台设计基准和界面规范。','可编辑的终端主题概念图。','琥珀色主题的样式变量。','项目安装与使用说明。','关卡预览场景。','场景评审记录。'][i]])],
+skills:['技能名称','用途','来源','状态',['界面检查','组件标注','文档排版','场景预览','表格整理'].map((v,i)=>[v,['开发','设计','文档','三维','数据'][i],i<2?'项目':'个人',i===4?'已暂停':'已启用',['对比布局和基准图。','标记控件尺寸与文字层级。','校对文档分页与标题。','生成场景预览。','统一字段与数字格式。'][i]])]}
+for(const d of Object.values(data))for(const r of d[4])if(typeof r[1]==='number')r[1]=projects[r[1]]
+const topics=['侧栏布局调整','关卡流程优化','RELAY 色阶调整','输入区对齐','关卡编辑器','终端字体与字号']
+data.search=['匹配会话','项目','位置','更新',topics.map((t,i)=>[t,projects[i%3],i<3?'置顶':'项目',(i+1)+'h','打开会话，继续处理「'+t+'」。'])]
+let page,sel=0,filter='',topic=0,draft='',messages=[],category=0
+function go(id){$('dialog').close();if(location.hash==='#'+id)render();else location.hash=id}
+function thread(i){topic=i;messages=[];go('chat')}
+function link(id,label){return `<button class="${page===id?'on':''}" onclick="go('${id}')">${label||pages[id][1]}</button>`}
+function bar(n,en,zh){return `<div class="bar"><i>${n}</i><b>${en}</b><small>${zh}</small></div>`}
+function render(){
+page=keys.includes(location.hash.slice(1))?location.hash.slice(1):'schedule';sel=0;filter='';space.scrollTop=0
+$('nav').innerHTML=`<div class="brand"><svg viewBox="-3 0 64 40"><path fill-rule="evenodd" d="M0 0H22L15 8H0ZM0 12H12L5 20L12 28H0V24L-3 20L0 16ZM0 32H15L22 40H0Z M58 0H36L43 8H58ZM58 12H46L53 20L46 28H58V24L61 20L58 16ZM58 32H43L36 40H58Z M16 20L29 4L42 20L29 36Z M23.5 20L29 27L34.5 20L29 13Z"/></svg>CODEX_TACTICAL</div>`+keys.slice(0,5).map((id,i)=>link(id,pad(i+1)+' <strong>'+pages[id][0]+'</strong><span>'+pages[id][1]+'</span>')).join('')+'<button onclick="menu()">⌕　命令菜单<span>[CTRL+K]</span></button>'
+$('aside').innerHTML=bar('01','PINNED','置顶')+topics.slice(0,3).map((t,i)=>`<button class="${page==='chat'&&topic===i?'on':''}" onclick="thread(${i})">◆　${t}<time>${i+1}h</time></button>`).join('')+bar('02','PROJECTS','项目')+projects.map((p,i)=>`<button class="folder" onclick="this.nextElementSibling.hidden=!this.nextElementSibling.hidden">⌄　▱　${p}</button><div class="branch"><button onclick="thread(${i+3})">${topics[i+3]}</button>${link(['review','files','guide'][i],['审查变更','场景资料','通用设计规范'][i])}</div>`).join('')+bar('＋','TOOLS','工作区')+'<div class="mods">'+['search','files','review','skills','settings','guide'].map((id,i)=>link(id,'<small>'+['⌕','▤','±','◇','⚙','▥'][i]+'</small>'+pages[id][1])).join('')+'</div>'
+$('#title').innerHTML=`<i>03</i><b>${pages[page][0]}</b><span class="crumb">${page==='chat'?projects[topic%3]+'　/　'+topics[topic]:pages[page][1]}</span><button onclick="menu()">${pad(keys.indexOf(page)+1)} / 12　切换页面　⌄</button>`
+$('.keys').innerHTML=[['N','新会话','new'],['F','搜索','search'],['P','项目','projects'],['G','审查变更','review'],['T','定时任务','schedule'],['S','设置','settings'],['L','会话','chat'],['?','页面索引','']].map(([k,n,id])=>`<button onclick="${id?"go('"+id+"')":"menu()"}"><b>${k}</b><span>${n}</span></button>`).join('')
+if(data[page])listing();else if(page==='chat'||page==='new')chat();else if(page==='settings')settings();else if(page==='review')review(0);else guide()
+}
+function listing(){
+const d=data[page],opts=page==='schedule'?['已启用','需处理','已暂停']:[...new Set(d[4].map(r=>r[1]))].slice(0,3)
+space.innerHTML=`<div class="tools">${['',...opts].map(s=>`<button class="${filter===s?'on':''}" onclick="filter='${s}';sel=-1;listing()">${s||'全部　'+pad(d[4].length)}</button>`).join('')}<input id="find" aria-label="筛选" placeholder="⌕　查找${pages[page][1]}　 /" oninput="sel=-1;rows()"></div><div class="table"></div><div class="detail"></div>`;rows()
+}
+function rows(){
+const d=data[page],q=$('#find').value.trim().toLowerCase(),rs=d[4].map((r,i)=>({r,i})).filter(({r})=>(!filter||r[page==='schedule'?3:1]===filter)&&r.join(' ').toLowerCase().includes(q))
+if(!rs.some(x=>x.i===sel))sel=rs[0]?.i??-1
+$('.table').innerHTML='<div class="row"><span>NO.</span>'+d.slice(0,4).map(v=>'<span>'+v+'</span>').join('')+'</div>'+rs.map(({r,i})=>`<button class="row ${sel===i?'on':''}" onclick="sel=${i};rows()"><span>${pad(i+1)}</span>${r.slice(0,4).map(v=>`<span class="${v==='需处理'?'warn':''}">${v}</span>`).join('')}</button>`).join('')
+const r=d[4][sel],toggle=['schedule','plugins','skills'].includes(page)
+$('.detail').innerHTML=!r?'<p>没有匹配项。请更换筛选条件。</p>':`<div class="line"><b class="tag">04　DETAIL</b><strong>${r[0]}</strong><button class="outline" onclick="action()">${toggle?({'可连接':'模拟连接','已连接':'断开模拟连接','已启用':'暂停','运行中':'暂停','已暂停':'启用','需处理':'标为已处理'}[r[3]]):'打开相关会话 ↗'}</button></div><p>${r[4]}</p><div class="meta">${r[1]}　 /　 ${r[2]}　 /　 ${r[3]}　　/////</div>`
+}
+function action(){const r=data[page][4][sel];if(['schedule','plugins','skills'].includes(page)){r[3]=({'可连接':'已连接','已连接':'可连接','已启用':'已暂停','运行中':'已暂停','已暂停':'已启用','需处理':'已启用'})[r[3]];rows()}else thread(page==='search'?sel:projects.indexOf(r[1]))}
+function chat(){
+const start=page==='new',t=topics[topic]
+let log=start?[]:[['USER','继续处理「'+t+'」，保持已有的交互。'],['CODEX',['我会先压缩导航上方的间距，保留项目树、置顶和原有的折叠按钮。','先检查从选关到加载场景的路径，保留返回入口。','先区分正文、说明和当前选中项的亮度，保持琥珀色基调。','我会把指令栏的边缘与正文对齐，保留模型和附件入口。','先整理资源面板和属性编辑器，保持场景视口大小。','先核对中文字号、数字等宽和标题字距。'][topic]],['USER','窄窗口下也要能用，优先保留正文。'],['CODEX','分屏时会先收起次级说明。空间继续缩小时，详情移到列表下方，保留操作入口。'],['USER','把两个尺寸的差异列一下。'],['CODEX','宽屏显示完整字段和中英标题。窄屏保留名称、状态与详情，其他字段可以在选中后查看。'],['USER','置顶和项目要一直能找到，原来的快捷键也保留。'],['CODEX','已保留两组入口。当前会话整行反白，项目折叠后还可以从置顶进入。'],['USER','检查一下输入区会不会挡住最后一条回复。'],['CODEX','输入框下方留出了键位条的位置。多行输入时只有记录区缩短，最后一条回复仍可以滚动查看。'],...messages]
+space.innerHTML=`<div class="log">${start?'<h2>新建会话　/　CodexUi</h2><p>从最近的工作继续，或在指令栏中输入新任务。</p>'+topics.slice(0,3).map((v,i)=>'<button class="setting" onclick="thread('+i+')">0'+(i+1)+'　'+v+'　↗</button>').join(''):log.map(([who,s])=>`<div class="msg ${who==='USER'?'user':''}"><b>${who}</b><span>${who==='USER'?'≫':'≪'}</span><p>${esc(s)}</p></div>`).join('')}</div><div class="compose"><textarea aria-label="指令" placeholder="›　输入下一条指令" oninput="draft=this.value"></textarea><div class="line"><small>＋　 本地草稿</small><span>CODEX　 /　 模拟会话</span><button class="hot" onclick="send()">发送 ↑</button></div></div>`
+$('textarea').value=draft;if(messages.length) $('.log').scrollTop=$('.log').scrollHeight
+}
+function send(){if(!draft.trim())return;if(page==='new'){topics.push('本地草稿');topic=topics.length-1;messages=[]}messages.push(['USER',draft],['CODEX','已在本页预览。没有发送到模型。']);draft='';go('chat')}
+const config=[['外观',['主题配色','切换工作台的显示色调','琥珀色','荧光绿'],['界面密度','调整正文及列表字号','标准','紧凑'],['扫描纹理','只在高亮区域显示扫描线','开启','关闭'],['强调色预览','用于焦点、当前选择和高亮文字','金黄','浅琥珀'],['边框强度','调整两栏工作区的外轮廓','标准','高亮']],['通知',['任务完成','完成会话时显示提示','开启','关闭'],['审查请求','有变更需要确认时显示提示','开启','关闭']],['编辑器',['自动换行','代码预览到达边缘时换行','开启','关闭'],['行号','在审查视图显示行号','开启','关闭']]]
+function settings(){space.innerHTML='<div class="tools">'+config.map(([t],i)=>`<button class="${category===i?'on':''}" onclick="category=${i};settings()">${t}</button>`).join('')+'</div><h2>'+config[category][0]+'</h2>'+config[category].slice(1).map(([k,h,v],i)=>`<div class="setting"><div>${k}<small>${h}</small></div><button class="outline" onclick="toggle(${i+1})">${v}　⇄</button></div>`).join('')+'<small>仅用于展示设置状态，不写入客户端。</small>'}
+function toggle(i){let r=config[category][i];[r[2],r[3]]=[r[3],r[2]];if(!category){document.body.style.setProperty('--rim',config[0][5][2]==='标准'?'':'#ffba2c');document.body.style.setProperty('--paper',config[0][4][2]==='金黄'?'':'#ffd37b');document.body.style.filter=config[0][1][2]==='琥珀色'?'':'hue-rotate(72deg)';document.body.style.fontSize=config[0][2][2]==='标准'?'':'14px';document.body.style.setProperty('--scan',config[0][3][2]==='开启'?'':'linear-gradient(transparent,transparent)')}settings()}
+function review(n){const files=['theme.css','layout.css','navigation.css'],diff=[['.composer','border-radius: 22px;','border-radius: 0;','background: #261605;'],['.thread','max-width: 732px;','max-width: 100%;','padding-inline: 16px;'],['.sidebar','gap: 16px;','gap: 8px;','min-width: 0;']][n];space.innerHTML=`<div class="tools">${files.map((f,i)=>`<button class="${n===i?'on':''}" onclick="review(${i})">${f}</button>`).join('')}</div><div class="detail"><div class="line"><b class="tag">DIFF</b>src / ${files[n]}　　+2　−1</div><pre style="white-space:${config[2][1][2]==='开启'?'pre-wrap':'pre'}">${[diff[0]+' {','−   '+diff[1],'+   '+diff[2],'+   '+diff[3],'    box-sizing: border-box;','    min-width: 0;','    color: var(--rl-text);','}','',' @media (max-width: 960px) {','    '+diff[0]+' {','        padding-inline: 8px;','        font-size: 16px;','    }','}'].map((s,i)=>`<span class="${i===1?'minus':i===2||i===3?'plus':''}">${config[2][2][2]==='开启'?pad(i+14)+'　　':''}${s}</span>`).join('')}</pre></div>${link('chat','←　返回会话')}`}
+function guide(){space.innerHTML='<div id="guide"><h2>RELAY　/　通用页面规范</h2>'+[
+['01　固定框架','1920 × 1080 下，边距 23 px，导航高 65 px，左右栏相隔 8 px，主边框 3 px。窗口栏留给原生菜单。左栏保留置顶与项目，右栏替换内容。'],
+['02　信息层级','顶栏反白标记当前模块，亮色实底标记选中对象，描边按钮用于次级操作。警告和代码差异同时使用文字或符号。'],
+['03　页面模板','会话与新建共用底部指令栏。项目、搜索、插件、技能、资料、站点和定时任务共用列表与下方详情。审查保留文件切换和代码行。设置使用分组与逐行控件。'],
+['04　扩展规则','新增页面先确定主对象与操作，再选模板。复杂编辑器、网页、终端和画布保留原生内容，只给外框与工具栏换色。弹窗沿用页面索引样式。'],
+['05　缩放与状态','窄屏先减次级字段，再收起侧栏，页面索引始终可达。搜索无结果时保留筛选入口。加载和错误只占内容区，保留当前位置。'],
+['06　键位','本稿底部单键用于浏览概念页。正式主题保留 Codex 原生键位，无法确认的快捷键不展示。']].map(([t,s])=>'<b>'+t+'</b><p>'+s+'</p>').join('')+'</div>'}
+function menu(){if(!$('dialog').open)$('dialog').showModal();$('#query').value='';choices();$('#query').focus()}
+function choices(){const q=$('#query').value.toLowerCase();$('#choices').innerHTML=keys.map((id,i)=>{let label=pad(i+1)+'　'+pages[id].join('　');return label.toLowerCase().includes(q)?link(id,label):''}).join('')||'<p>　没有匹配页面</p>'}
+$('#query').oninput=choices
+window.onhashchange=render
+window.onkeydown=e=>{if(e.ctrlKey&&e.key.toLowerCase()==='k'){e.preventDefault();menu();return}if($('dialog').open){if(e.key==='Enter'&&e.target===$('#query'))$('#choices button')?.click();return}if(e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input,textarea'))return;const k=e.key.toLowerCase(),to={n:'new',f:'search',p:'projects',g:'review',t:'schedule',s:'settings',l:'chat'}[k];if(to)go(to);if(k==='?')menu();if(k==='/'&&$('#find')){e.preventDefault();$('#find').focus()}}
+render()
+</script></body></html>

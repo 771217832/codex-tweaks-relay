@@ -1,0 +1,16 @@
+name: 功能建议 / Feature request
+description: 描述你想完成的操作 / Describe your workflow
+body:
+  - type: textarea
+    id: usecase
+    attributes:
+      label: 使用场景与困难 / Use case and problem
+      description: 请使用虚构示例，避免个人数据
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 希望达到的效果 / Desired outcome
+    validations:
+      required: true
